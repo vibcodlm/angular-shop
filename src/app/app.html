@@ -1,2 +1,13 @@
 <h1>Mini-shop</h1>
-{{this.title()}}
+<p>{{ title() }}</p>
+<p>{{ cart().length }} items in cart</p>
+<p>Total: ${{ cartTotal().toFixed(2) }}</p>
+
+@for (product of products; track product.id) {
+  <article class="product">
+    <h2>{{ product.title }}</h2>
+    <p>{{ product.description }}</p>
+    <p>Price: {{ product.price }}</p>
+    <button type="button" (click)="addToCart(product)">Add to cart</button>
+  </article>
+}
